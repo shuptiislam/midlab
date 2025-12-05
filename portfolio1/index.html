@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Dark/Light Mode</title>
+    <style>
+        /* Default Light Theme */
+        body {
+            background-color: #ffffff;
+            color: #333333;
+            font-family: Arial, sans-serif;
+            transition: all 0.3s ease;
+            margin: 0;
+            padding: 0;
+        }
+
+        header, footer {
+            background-color: #f1f1f1;
+            padding: 20px;
+            text-align: center;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin-top: 10px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            background-color: #333;
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #555;
+        }
+
+        section {
+            padding: 20px;
+            margin: 20px;
+            border-radius: 10px;
+            background-color: #fafafa;
+            transition: all 0.3s ease;
+        }
+
+        /* Dark Theme */
+        body.dark-mode {
+            background-color: #121212;
+            color: #f0f0f0;
+        }
+
+        body.dark-mode header, 
+        body.dark-mode footer {
+            background-color: #1e1e1e;
+        }
+
+        body.dark-mode section {
+            background-color: #1e1e1e;
+        }
+
+        body.dark-mode button {
+            background-color: #f0f0f0;
+            color: #121212;
+        }
+
+        body.dark-mode button:hover {
+            background-color: #ddd;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>My Portfolio</h1>
+        <button id="theme-toggle">Switch to Dark Mode</button>
+    </header>
+
+    <main>
+        <section>
+            <h2>About Me</h2>
+            <p>Hello! I am a web developer. I love creating beautiful websites.</p>
+        </section>
+
+        <section>
+            <h2>Projects</h2>
+            <p>Check out some of my awesome projects below.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 My Portfolio</p>
+    </footer>
+
+    <script>
+        const toggleButton = document.getElementById('theme-toggle');
+        const body = document.body;
+
+        let darkMode = false; // Default is light mode
+
+        toggleButton.addEventListener('click', () => {
+            darkMode = !darkMode;
+            if(darkMode) {
+                body.classList.add('dark-mode');
+                toggleButton.textContent = "Switch to Light Mode";
+            } else {
+                body.classList.remove('dark-mode');
+                toggleButton.textContent = "Switch to Dark Mode";
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Agency Image Slider</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+        }
+        .slider {
+            position: relative;
+            width: 80%;
+            max-width: 700px;
+            margin: auto;
+        }
+        .slider img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+        .buttons {
+            margin-top: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 1em;
+            margin: 0 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h2>Travel Destinations</h2>
+    <div class="slider">
+        <img id="mainImage" src="" alt="Travel Image">
+    </div>
+    <div class="buttons">
+        <button id="prevBtn">Previous</button>
+        <button id="nextBtn">Next</button>
+    </div>
+
+    <script>
+        // Array of image URLs (replace with your own images or URLs)
+        const images = [
+            "https://source.unsplash.com/800x400/?paris",
+            "https://source.unsplash.com/800x400/?beach",
+            "https://source.unsplash.com/800x400/?mountain",
+            "https://source.unsplash.com/800x400/?city",
+            "https://source.unsplash.com/800x400/?forest"
+        ];
+
+        let currentIndex = 0;
+        const mainImage = document.getElementById("mainImage");
+
+        // Function to show image by index
+        function showImage(index) {
+            mainImage.src = images[index];
+        }
+
+        // Show first image initially
+        showImage(currentIndex);
+
+        // Previous button
+        document.getElementById("prevBtn").addEventListener("click", function() {
+            currentIndex--;
+            if(currentIndex < 0) currentIndex = images.length - 1;
+            showImage(currentIndex);
+        });
+
+        // Next button
+        document.getElementById("nextBtn").addEventListener("click", function() {
+            currentIndex++;
+            if(currentIndex >= images.length) currentIndex = 0;
+            showImage(currentIndex);
+        });
+
+        // Automatic slideshow every 3 seconds
+        setInterval(function() {
+            currentIndex++;
+            if(currentIndex >= images.length) currentIndex = 0;
+            showImage(currentIndex);
+        }, 3000);
+    </script>
+</body>
+</html>

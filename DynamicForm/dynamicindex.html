@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Registration Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        form {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            max-width: 400px;
+            margin: auto;
+            box-shadow: 2px 2px 12px rgba(0,0,0,0.1);
+        }
+        label, select, input {
+            display: block;
+            width: 100%;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+        input {
+            padding: 8px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+        select {
+            padding: 8px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 style="text-align:center;">Smart Registration Form</h1>
+
+    <form id="registrationForm">
+        <label for="userType">Select User Type:</label>
+        <select id="userType">
+            <option value="">-- Select --</option>
+            <option value="student">Student</option>
+            <option value="teacher">Teacher</option>
+        </select>
+
+        <label for="rollNumber" id="rollLabel" style="display:none;">Roll Number:</label>
+        <input type="text" id="rollNumber" style="display:none;" placeholder="Enter Roll Number">
+
+        <label for="department" id="deptLabel" style="display:none;">Department:</label>
+        <input type="text" id="department" style="display:none;" placeholder="Enter Department">
+    </form>
+
+    <script>
+        const userType = document.getElementById('userType');
+        const rollNumber = document.getElementById('rollNumber');
+        const rollLabel = document.getElementById('rollLabel');
+        const department = document.getElementById('department');
+        const deptLabel = document.getElementById('deptLabel');
+
+        userType.addEventListener('change', () => {
+            if(userType.value === 'student') {
+                // Show Roll Number, hide Department
+                rollNumber.style.display = 'block';
+                rollLabel.style.display = 'block';
+                department.style.display = 'none';
+                deptLabel.style.display = 'none';
+            } else if(userType.value === 'teacher') {
+                // Show Department, hide Roll Number
+                department.style.display = 'block';
+                deptLabel.style.display = 'block';
+                rollNumber.style.display = 'none';
+                rollLabel.style.display = 'none';
+            } else {
+                // If nothing selected, hide both
+                rollNumber.style.display = 'none';
+                rollLabel.style.display = 'none';
+                department.style.display = 'none';
+                deptLabel.style.display = 'none';
+            }
+        });
+    </script>
+
+</body>
+</html>

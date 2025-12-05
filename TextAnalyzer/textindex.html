@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Analyzer Tool</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        textarea {
+            width: 100%;
+            height: 150px;
+            padding: 10px;
+            font-size: 16px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            resize: vertical;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .results {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #fff;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        .results p {
+            margin: 5px 0;
+            font-size: 16px;
+        }
+        .results pre {
+            background-color: #f1f1f1;
+            padding: 10px;
+            border-radius: 5px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Text Analyzer Tool</h1>
+
+    <textarea id="inputText" placeholder="Paste your text here..."></textarea>
+    <button id="analyzeBtn">Analyze Text</button>
+
+    <div class="results" id="results" style="display:none;">
+        <p><strong>Total Characters:</strong> <span id="charCount">0</span></p>
+        <p><strong>Total Words:</strong> <span id="wordCount">0</span></p>
+        <p><strong>Reversed Text:</strong></p>
+        <pre id="reversedText"></pre>
+    </div>
+
+    <script>
+        const analyzeBtn = document.getElementById('analyzeBtn');
+        const inputText = document.getElementById('inputText');
+        const resultsDiv = document.getElementById('results');
+        const charCountSpan = document.getElementById('charCount');
+        const wordCountSpan = document.getElementById('wordCount');
+        const reversedTextPre = document.getElementById('reversedText');
+
+        analyzeBtn.addEventListener('click', () => {
+            let text = inputText.value.trim();
+
+            if (text === "") {
+                alert("Please enter some text to analyze!");
+                resultsDiv.style.display = "none";
+                return;
+            }
+
+            // Character count
+            const charCount = text.length;
+
+            // Word count (handle multiple spaces)
+            const words = text.split(/\s+/).filter(word => word.length > 0);
+            const wordCount = words.length;
+
+            // Reverse text
+            const reversedText = text.split("").reverse().join("");
+
+            // Display results
+            charCountSpan.textContent = charCount;
+            wordCountSpan.textContent = wordCount;
+            reversedTextPre.textContent = reversedText;
+            resultsDiv.style.display = "block";
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Style Control Panel</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        #sampleText {
+            padding: 20px;
+            background-color: #fff;
+            border: 1px solid #ccc;
+            font-size: 16px;
+            width: 80%;
+            margin-bottom: 20px;
+        }
+        button {
+            padding: 10px 15px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            color: #fff;
+            background-color: #007bff;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        button.reset {
+            background-color: #dc3545;
+        }
+        button.reset:hover {
+            background-color: #a71d2a;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Dynamic Style Control Panel</h1>
+
+    <p id="sampleText">This is a sample paragraph. Use the buttons below to change its style dynamically.</p>
+
+    <button onclick="changeBackgroundColor()">Change Background Color</button>
+    <button onclick="increaseFontSize()">Increase Font Size</button>
+    <button onclick="centerText()">Center Text</button>
+    <button class="reset" onclick="resetStyle()">Reset Style</button>
+
+    <script>
+        const paragraph = document.getElementById('sampleText');
+        let currentFontSize = 16; // Initial font size in px
+
+        // Function to change background color
+        function changeBackgroundColor() {
+            const colors = ['#ffcccc', '#ccffcc', '#ccccff', '#ffff99', '#ffccff'];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            paragraph.style.backgroundColor = randomColor;
+        }
+
+        // Function to increase font size step by step
+        function increaseFontSize() {
+            currentFontSize += 2; // Increase by 2px each click
+            paragraph.style.fontSize = currentFontSize + 'px';
+        }
+
+        // Function to center text
+        function centerText() {
+            paragraph.style.textAlign = 'center';
+        }
+
+        // Function to reset styles
+        function resetStyle() {
+            paragraph.style.backgroundColor = '#fff';
+            paragraph.style.fontSize = '16px';
+            paragraph.style.textAlign = 'left';
+            currentFontSize = 16;
+        }
+    </script>
+
+</body>
+</html>

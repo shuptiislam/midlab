@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Portfolio</title>
+    <style>
+        :root {
+            --bg-color: #f4f4f4;
+            --text-color: #333;
+            --primary-color: #007bff;
+            --nav-bg: #fff;
+        }
+
+        body.dark {
+            --bg-color: #1e1e1e;
+            --text-color: #eee;
+            --primary-color: #1abc9c;
+            --nav-bg: #333;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            background-color: var(--nav-bg);
+            padding: 10px 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav .links button {
+            margin-right: 10px;
+            padding: 8px 15px;
+            background-color: var(--primary-color);
+            border: none;
+            border-radius: 5px;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        nav .theme-toggle {
+            padding: 8px 15px;
+            background-color: #555;
+            border: none;
+            border-radius: 5px;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        section {
+            display: none;
+            padding: 40px 20px;
+            max-width: 800px;
+            margin: auto;
+        }
+
+        section.active {
+            display: block;
+        }
+
+        h1, h2 {
+            color: var(--primary-color);
+        }
+
+        #clockGreeting {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        /* Contact Form Styles */
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        input, textarea {
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+
+        button.submit-btn {
+            padding: 10px;
+            background-color: var(--primary-color);
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .error {
+            color: #dc3545;
+            font-size: 14px;
+            margin-top: -10px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="links">
+            <button onclick="showSection('about')">About</button>
+            <button onclick="showSection('projects')">Projects</button>
+            <button onclick="showSection('contact')">Contact</button>
+        </div>
+        <button class="theme-toggle" onclick="toggleTheme()">Toggle Dark/Light</button>
+    </nav>
+
+    <section id="about" class="active">
+        <div id="clockGreeting"></div>
+        <h1>About Me</h1>
+        <p>Hello! I'm a passionate developer eager to contribute to innovative projects. This portfolio showcases my work and skills. Welcome!</p>
+    </section>
+
+    <section id="projects">
+        <h2>My Projects</h2>
+        <ul>
+            <li>Project 1 - Interactive Web App</li>
+            <li>Project 2 - Responsive Portfolio</li>
+            <li>Project 3 - Text Analyzer Tool</li>
+        </ul>
+    </section>
+
+    <section id="contact">
+        <h2>Contact Me</h2>
+        <form id="contactForm" onsubmit="return validateForm()">
+            <input type="text" id="name" placeholder="Your Name">
+            <div id="nameError" class="error"></div>
+
+            <input type="email" id="email" placeholder="Your Email">
+            <div id="emailError" class="error"></div>
+
+            <textarea id="message" rows="5" placeholder="Your Message"></textarea>
+            <div id="messageError" class="error"></div>
+
+            <button type="submit" class="submit-btn">Send</button>
+        </form>
+    </section>
+
+    <script>
+        // Theme Switcher
+        function toggleTheme() {
+            document.body.classList.toggle('dark');
+        }
+
+        // Section Toggling
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('section');
+            sections.forEach(sec => sec.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+        }
+
+        // Live Clock & Greeting
+        function updateClockGreeting() {
+            const now = new Date();
+            const hours = now.getHours();
+            let greeting = '';
+
+            if(hours < 12) {
+                greeting = 'Good Morning!';
+            } else if(hours < 18) {
+                greeting = 'Good Afternoon!';
+            } else {
+                greeting = 'Good Evening!';
+            }
+
+            const minutes = now.getMinutes().toString().padStart(2,'0');
+            const seconds = now.getSeconds().toString().padStart(2,'0');
+            const timeString = `${hours.toString().padStart(2,'0')}:${minutes}:${seconds}`;
+
+            document.getElementById('clockGreeting').textContent = `${greeting} Current time: ${timeString}`;
+        }
+        setInterval(updateClockGreeting, 1000);
+        updateClockGreeting(); // initial call
+
+        // Contact Form Validation
+        function validateForm() {
+            let valid = true;
+
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+
+            // Reset errors
+            document.getElementById('nameError').textContent = '';
+            document.getElementById('emailError').textContent = '';
+            document.getElementById('messageError').textContent = '';
+
+            // Name validation
+            if(name === '') {
+                document.getElementById('nameError').textContent = 'Name cannot be empty.';
+                valid = false;
+            }
+
+            // Email validation (simple regex)
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if(!emailPattern.test(email)) {
+                document.getElementById('emailError').textContent = 'Invalid email format.';
+                valid = false;
+            }
+
+            // Message validation
+            if(message.length < 10) {
+                document.getElementById('messageError').textContent = 'Message must be at least 10 characters.';
+                valid = false;
+            }
+
+            if(valid) {
+                alert('Form submitted successfully!');
+                document.getElementById('contactForm').reset();
+            }
+
+            return false; // prevent actual form submission for demo
+        }
+    </script>
+
+</body>
+</html>
