@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TasteHub Restaurant Menu</title>
+    <style>
+        /* Basic Styles */
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #f8b400;
+            color: #fff;
+            padding: 20px 10px;
+            text-align: center;
+        }
+        header img {
+            width: 80px;
+            height: auto;
+            vertical-align: middle;
+        }
+        nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: #fff;
+            font-weight: bold;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        main {
+            padding: 20px;
+            max-width: 1000px;
+            margin: auto;
+        }
+        section {
+            margin-bottom: 50px;
+        }
+        section h2 {
+            color: #f8b400;
+            border-bottom: 2px solid #f8b400;
+            padding-bottom: 5px;
+        }
+        article {
+            margin-bottom: 20px;
+        }
+        article img {
+            max-width: 200px;
+            height: auto;
+            display: block;
+            margin-bottom: 5px;
+        }
+        .price {
+            float: right;
+            font-weight: bold;
+            color: #333;
+        }
+        aside {
+            background-color: #f1f1f1;
+            padding: 10px;
+            margin-top: 20px;
+        }
+        footer {
+            background-color: #333;
+            color: #fff;
+            padding: 20px 10px;
+            text-align: center;
+        }
+        .back-top {
+            display: block;
+            margin-top: 10px;
+        }
+        fieldset {
+            border: 2px solid #f8b400;
+            padding: 10px;
+        }
+        legend {
+            font-weight: bold;
+            color: #f8b400;
+        }
+    </style>
+</head>
+<body id="top">
+
+    <!-- Header -->
+    <header>
+        <img src="https://via.placeholder.com/80" alt="TasteHub Logo">
+        <h1>TasteHub Restaurant</h1>
+        <p>Deliciousness Delivered Fresh Every Day!</p>
+        <nav>
+            <a href="#starters">Starters</a>
+            <a href="#maincourse">Main Course</a>
+            <a href="#desserts">Desserts</a>
+            <a href="#drinks">Drinks</a>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- Starters -->
+        <section id="starters">
+            <h2>Starters</h2>
+            <article>
+                <img src="https://via.placeholder.com/200" alt="Bruschetta">
+                <strong>Bruschetta</strong> - Toasted bread with fresh tomatoes, garlic, and basil.
+                <span class="price">$6.99</span>
+            </article>
+            <article>
+                <img src="https://via.placeholder.com/200" alt="Garlic Prawns">
+                <strong>Garlic Prawns</strong> - Juicy prawns sautéed in garlic butter.
+                <span class="price">$9.99</span>
+            </article>
+            <a class="back-top" href="#top">Back to Top</a>
+        </section>
+        <hr>
+
+        <!-- Main Course -->
+        <section id="maincourse">
+            <h2>Main Course</h2>
+            <article>
+                <img src="https://via.placeholder.com/200" alt="Grilled Chicken">
+                <strong>Grilled Chicken</strong> - Tender chicken breast with herbs and spices.
+                <span class="price">$12.99</span>
+            </article>
+            <article>
+                <img src="https://via.placeholder.com/200" alt="Pasta Alfredo">
+                <strong>Pasta Alfredo</strong> - Creamy pasta with parmesan cheese and mushrooms.
+                <span class="price">$11.99</span>
+            </article>
+            <a class="back-top" href="#top">Back to Top</a>
+        </section>
+        <hr>
+
+        <!-- Desserts -->
+        <section id="desserts">
+            <h2>Desserts</h2>
+            <article>
+                <img src="https://via.placeholder.com/200" alt="Chocolate Lava Cake">
+                <strong>Chocolate Lava Cake</strong> - Warm chocolate cake with molten center.
+                <span class="price">$5.99</span>
+            </article>
+            <article>
+                <img src="https://via.placeholder.com/200" alt="Cheesecake">
+                <strong>Cheesecake</strong> - Classic creamy cheesecake with a biscuit base.
+                <span class="price">$6.49</span>
+            </article>
+            <a class="back-top" href="#top">Back to Top</a>
+        </section>
+        <hr>
+
+        <!-- Drinks -->
+        <section id="drinks">
+            <h2>Drinks</h2>
+            <article>
+                <img src="https://via.placeholder.com/200" alt="Mojito">
+                <strong>Mojito</strong> - Refreshing mint and lime cocktail.
+                <span class="price">$4.99</span>
+            </article>
+            <article>
+                <img src="https://via.placeholder.com/200" alt="Fresh Lemonade">
+                <strong>Fresh Lemonade</strong> - Classic homemade lemonade.
+                <span class="price">$3.99</span>
+            </article>
+            <a class="back-top" href="#top">Back to Top</a>
+        </section>
+        <hr>
+
+        <!-- Chef's Special -->
+        <section id="chefspecial">
+            <h2>Chef's Special</h2>
+            <fieldset>
+                <legend>Today’s Featured Dishes</legend>
+                <article>
+                    <strong>Seared Salmon</strong> - Served with a lemon butter sauce.
+                    <span class="price">$14.99</span>
+                </article>
+                <article>
+                    <strong>Beef Wellington</strong> - Classic beef wrapped in pastry.
+                    <span class="price">$19.99</span>
+                </article>
+            </fieldset>
+        </section>
+
+        <!-- Daily Offers -->
+        <aside>
+            <h3>Daily Offers</h3>
+            <ul>
+                <li>Buy 1 Get 1 Free on Desserts!</li>
+                <li>Happy Hour: 5 PM - 7 PM</li>
+            </ul>
+        </aside>
+
+        <!-- Book a Table -->
+        <p style="text-align:center; margin-top:20px;">
+            <a href="#" style="text-decoration:none; font-weight:bold; color:#f8b400;">Book a Table</a>
+        </p>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>Address: 123 Flavor Street, Food City</p>
+        <p>Contact: +123 456 7890 | Opening Hours: 10 AM - 10 PM</p>
+        <p>
+            Follow us: 
+            <a href="#" style="color:#fff;">Facebook</a> | 
+            <a href="#" style="color:#fff;">Instagram</a> | 
+            <a href="#" style="color:#fff;">Twitter</a>
+        </p>
+        <p>© 2025 TasteHub Restaurant | All Rights Reserved</p>
+    </footer>
+
+</body>
+</html>
+

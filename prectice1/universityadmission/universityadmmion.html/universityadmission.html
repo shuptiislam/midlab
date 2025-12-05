@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>University Admission Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 20px;
+        }
+        form {
+            background: white;
+            padding: 20px;
+            width: 600px;
+            margin: auto;
+            border-radius: 8px;
+            box-shadow: 0 0 10px #999;
+        }
+        fieldset {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        legend {
+            font-weight: bold;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+        input, select {
+            width: 95%;
+            padding: 8px;
+            margin-top: 5px;
+        }
+        .inline {
+            width: auto;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 10px 5px 0 0;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<form action="#" method="post" enctype="multipart/form-data">
+
+    <h2 style="text-align:center;">University Admission Form</h2>
+
+    <!-- Personal Info -->
+    <fieldset>
+        <legend>Personal Information</legend>
+
+        <label>First Name:</label>
+        <input type="text" name="firstname" maxlength="30" required>
+
+        <label>Last Name:</label>
+        <input type="text" name="lastname" maxlength="30" required>
+
+        <label>Email:</label>
+        <input type="email" name="email" required>
+
+        <label>Date of Birth:</label>
+        <input type="date" name="dob" required>
+
+        <label>Gender:</label>
+        <input type="radio" name="gender" value="Male" class="inline" required> Male
+        <input type="radio" name="gender" value="Female" class="inline" required> Female
+        <input type="radio" name="gender" value="Other" class="inline" required> Other
+    </fieldset>
+
+    <!-- Academic Info -->
+    <fieldset>
+        <legend>Academic Information</legend>
+
+        <label>Previous School/College:</label>
+        <input type="text" name="school" maxlength="50" required>
+
+        <label>Completed Level:</label>
+        <select name="level" required>
+            <option value="">-- Select One --</option>
+            <option>SSC</option>
+            <option>HSC</option>
+            <option>Diploma</option>
+            <option>O-Level</option>
+            <option>A-Level</option>
+        </select>
+
+        <label>Preferred Department:</label>
+        <select name="department" required>
+            <option value="">-- Select Department --</option>
+            <option>CSE</option>
+            <option>EEE</option>
+            <option>BBA</option>
+            <option>Architecture</option>
+            <option>English</option>
+        </select>
+
+        <label>Interests (Select multiple):</label>
+        <input type="checkbox" name="interest" value="Programming" class="inline"> Programming
+        <input type="checkbox" name="interest" value="Sports" class="inline"> Sports
+        <input type="checkbox" name="interest" value="Music" class="inline"> Music
+        <input type="checkbox" name="interest" value="Art" class="inline"> Art
+    </fieldset>
+
+    <!-- Document Upload -->
+    <fieldset>
+        <legend>Required Documents</legend>
+
+        <label>Upload Photo (jpg/png):</label>
+        <input type="file" name="photo" accept=".jpg, .png" required>
+
+        <label>Upload Transcript (PDF):</label>
+        <input type="file" name="transcript" accept=".pdf" required>
+    </fieldset>
+
+    <!-- Submit/Reset -->
+    <button type="submit">Submit</button>
+    <button type="reset">Reset</button>
+
+</form>
+
+</body>
+</html>
